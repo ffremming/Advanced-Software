@@ -1,0 +1,5 @@
+# Weekly reflection
+
+Issue: #4
+
+Students write one short reflection per week on progress and AI use.
