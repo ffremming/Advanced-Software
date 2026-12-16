@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required spec files exist
+        run: |
+          test -s SPEC.md
+          test -s TRACE.md
+      - name: Feature notes are non-empty and have a title
+        run: |
+          shopt -s nullglob
+          for f in docs/features/*.md; do
+            test -s "$f" || { echo "Empty: $f"; exit 1; }
+            head -n 1 "$f" | grep -q '^# ' || { echo "Missing title: $f"; exit 1; }
+          done
